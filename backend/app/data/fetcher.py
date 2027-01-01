@@ -36,6 +36,13 @@ class DataFetcher:
         self.retry_count = retry_count
         self.timeout = timeout
 
+    def _get_symbol(self, instrument_id: int) -> Optional[str]:
+        """Get the symbol for an instrument ID."""
+        instrument = self.storage.get_instrument(instrument_id)
+        if instrument:
+            return instrument.get('symbol')
+        return None
+
     def fetch_and_store(
         self,
         instrument_id: int,
@@ -64,6 +71,7 @@ class DataFetcher:
         try:
             # Step 1: Fetch data from provider
             raw_data = self._fetch_with_retry(
+                instrument_id=instrument_id,
                 start_date=start_date,
                 end_date=end_date,
             )
@@ -111,24 +119,30 @@ class DataFetcher:
 
     def _fetch_with_retry(
         self,
+        instrument_id: int,
         start_date: str,
         end_date: str,
     ) -> Optional[pd.DataFrame]:
         """Fetch data from provider with retry logic.
 
         Args:
+            instrument_id: Internal instrument ID
             start_date: Start date YYYY-MM-DD
             end_date: End date YYYY-MM-DD
 
         Returns:
             DataFrame with raw provider data or None
         """
+        symbol = self._get_symbol(instrument_id)
+        if not symbol:
+            return None
+
         last_error = None
 
         for attempt in range(self.retry_count):
             try:
                 raw_data = self.provider.fetch_historical(
-                    symbol="",  # Symbol handled at higher level
+                    symbol=symbol,
                     start_date=start_date,
                     end_date=end_date,
                 )

@@ -18,8 +18,11 @@ DATABASE_URL = str(DATABASE_PATH)
 LOG_DIR = BASE_DIR / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
-# Default provider configuration
-DEFAULT_PROVIDER = os.getenv("DEFAULT_PROVIDER", "yahoo")
+# Alpaca Market Data configuration
+ALPACA_API_KEY_ID = os.getenv("ALPACA_API_KEY_ID", "")
+ALPACA_API_SECRET_KEY = os.getenv("ALPACA_API_SECRET_KEY", "")
+ALPACA_DATA_FEED = os.getenv("ALPACA_DATA_FEED", "iex")
+ALPACA_WS_URL = os.getenv("ALPACA_WS_URL", "wss://stream.data.alpaca.markets/v2/iex")
 
 # Request configuration
 REQUEST_TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "30"))

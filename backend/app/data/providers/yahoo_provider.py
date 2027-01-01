@@ -199,7 +199,7 @@ class YahooFinanceProvider(DataProvider):
         try:
             # Quick test - try to fetch a small data point
             ticker = yf.Ticker("AAPL")
-            hist = ticker.history(period="1d", start="2020-01-01", end="2020-01-02")
+            hist = ticker.history(period="1d")
 
             if hist is not None and not hist.empty:
                 return {
