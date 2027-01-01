@@ -1,0 +1,295 @@
+/* ==========================================================================
+   DESIGN TOKENS — Quant Trading Intelligence
+   Premium Dark Financial Workstation
+   ========================================================================== */
+
+/* ==========================================================================
+   COLOR PALETTE — Dark-First, Financial-Semantic
+   Green/Red ONLY for P&L meaning. No purple, neon, or decorative colors.
+   ========================================================================== */
+
+:root {
+  /* === BASE NEUTRALS (Charcoal/Graphite) === */
+  --color-bg-primary:     #0a0d10;   /* Deepest charcoal - page background */
+  --color-bg-secondary:   #111519;   /* Card/surface background */
+  --color-bg-tertiary:    #1a1f26;   /* Elevated surfaces, modals, dropdowns */
+  --color-bg-hover:       #1e242d;   /* Hover states */
+  --color-bg-active:      #242b35;   /* Active/pressed states */
+  --color-bg-input:       #0d1116;   /* Input backgrounds */
+  --color-bg-glass:       rgba(17, 21, 25, 0.8);  /* Glassmorphism surface */
+  --color-border-glass:   rgba(37, 45, 56, 0.6);  /* Glassmorphism border */
+
+  /* === BORDERS === */
+  --color-border-primary:   #252d38;  /* Default borders */
+  --color-border-secondary: #2e3845;  /* Hover/focus borders */
+  --color-border-focus:     #00d47e;  /* Focus ring - financial green */
+  --color-border-error:     #ff4757;  /* Error state - financial red */
+
+  /* === TEXT === */
+  --color-text-primary:     #e8eaed;   /* Primary content */
+  --color-text-secondary:   #9aa4ae;   /* Secondary labels */
+  --color-text-muted:       #6b7580;   /* Placeholder, disabled */
+  --color-text-inverse:     #0a0d10;   /* On green/red backgrounds */
+
+  /* === FINANCIAL SEMANTIC COLORS (ONLY green/red for meaning) === */
+  --color-profit:        #00d47e;   /* Green - profit, long, buy, positive */
+  --color-profit-bg:     #003d26;   /* 15% opacity on bg-primary */
+  --color-profit-border: #005a36;   /* 30% opacity */
+  --color-profit-text:   #00d47e;
+
+  --color-loss:          #ff4757;   /* Red - loss, short, sell, negative */
+  --color-loss-bg:       #3d0d14;   /* 15% opacity on bg-primary */
+  --color-loss-border:   #5a1a22;   /* 30% opacity */
+  --color-loss-text:     #ff4757;
+
+  --color-warning:       #ffb800;   /* Amber - warning, attention (sparingly) */
+  --color-warning-bg:    #3d2f00;
+  --color-warning-border:#5a4700;
+  --color-warning-text:  #ffb800;
+
+  --color-info:          #00b4d8;   /* Cyan - neutral info (charts, gridlines) */
+  --color-info-bg:       #002d3d;
+  --color-info-border:   #00455a;
+  --color-info-text:     #00b4d8;
+
+  /* === BRAND ACCENT (Single, used sparingly for primary actions) === */
+  --color-brand:         #00d47e;   /* Align with profit green - unified */
+  --color-brand-hover:   #00e68a;
+  --color-brand-active:  #00b86b;
+  --color-brand-bg:      #003d26;
+  --color-brand-border:  #005a36;
+  --color-brand-text:    #0a0d10;
+
+  /* === CHARTS (Recharts/Lightweight Charts) === */
+  --chart-grid:          #252d38;
+  --chart-axis:          #6b7580;
+  --chart-tooltip-bg:    #0d1116;
+  --chart-tooltip-border:#252d38;
+  --chart-crosshair:     #2e3845;
+
+  /* === SHADOWS (Layered depth, no "glow") === */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm:  0 2px 4px rgba(0,0,0,0.35);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.45);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.5);
+  --shadow-focus: 0 0 0 3px var(--color-border-focus);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.37);
+
+  /* === RADIUS (8pt grid aligned) === */
+  --radius-xs:  2px;
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --radius-xl:  12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* === SPACING (8pt base unit) - Compact Scale === */
+  --space-0: 0;
+  --space-1: 4px;     /* 0.5x */
+  --space-1-5: 6px;   /* 0.75x */
+  --space-2: 8px;     /* 1x - BASE */
+  --space-2-5: 10px;  /* 1.25x */
+  --space-3: 12px;    /* 1.5x */
+  --space-3-5: 14px;  /* 1.75x */
+  --space-4: 16px;    /* 2x */
+  --space-4-5: 18px;  /* 2.25x */
+  --space-5: 20px;    /* 2.5x */
+  --space-6: 24px;    /* 3x */
+  --space-8: 32px;    /* 4x */
+  --space-10: 40px;   /* 5x */
+  --space-12: 48px;   /* 6x */
+  --space-16: 64px;   /* 8x */
+  --space-20: 80px;   /* 10x */
+  --space-24: 96px;   /* 12x */
+
+  /* === TYPOGRAPHY - Compact Scale === */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  --font-display: 'Space Grotesk', var(--font-sans);
+
+  --text-xs:    0.6875rem;  /* 11px - labels, captions */
+  --text-sm:    0.8125rem;  /* 13px - body text */
+  --text-base:  0.875rem;   /* 14px - default body */
+  --text-lg:    1rem;       /* 16px - larger body */
+  --text-xl:    1.125rem;   /* 18px - small headings */
+  --text-2xl:   1.375rem;   /* 22px - section headings */
+  --text-3xl:   1.625rem;   /* 26px - page titles */
+  --text-4xl:   2rem;       /* 32px - display titles */
+
+  --font-light:   300;
+  --font-normal:  400;
+  --font-medium:  500;
+  --font-semibold:600;
+  --font-bold:    700;
+
+  --leading-tight:  1.15;
+  --leading-snug:   1.3;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.55;
+
+  /* === TRANSITIONS === */
+  --transition-fast:  80ms ease;
+  --transition-base:  120ms ease;
+  --transition-slow:  200ms ease;
+
+  /* === Z-INDEX LAYERS === */
+  --z-base:      0;
+  --z-dropdown:  100;
+  --z-sticky:    200;
+  --z-modal:     300;
+  --z-popover:   400;
+  --z-tooltip:   500;
+  --z-toast:     600;
+
+  /* === LAYOUT - Compact === */
+  --sidebar-width:        232px;
+  --sidebar-collapsed:    64px;
+  --topnav-height:        50px;
+  --content-max-width:    1440px;
+  --container-padding:    var(--space-5);  /* 20px instead of 24px */
+
+  /* === DEFAULT THEME IS DARK === */
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDE (System Preference + Explicit)
+   ========================================================================== */
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg-primary:     #f8fafc;
+    --color-bg-secondary:   #ffffff;
+    --color-bg-tertiary:    #f1f5f9;
+    --color-bg-hover:       #e2e8f0;
+    --color-bg-active:      #cbd5e1;
+    --color-bg-input:       #ffffff;
+    --color-bg-glass:       rgba(255, 255, 255, 0.8);  /* Glassmorphism surface */
+    --color-border-glass:   rgba(226, 232, 240, 0.6);  /* Glassmorphism border */
+
+    --color-border-primary:   #e2e8f0;
+    --color-border-secondary: #cbd5e1;
+    --color-border-focus:     #00b86b;
+    --color-border-error:     #dc2626;
+
+    --color-text-primary:     #0f172a;
+    --color-text-secondary:   #475569;
+    --color-text-muted:       #94a3b8;
+    --color-text-inverse:     #ffffff;
+
+    --color-profit:        #059669;
+    --color-profit-bg:     #d1fae5;
+    --color-profit-border: #a7f3d0;
+    --color-profit-text:   #065f46;
+
+    --color-loss:          #dc2626;
+    --color-loss-bg:       #fee2e2;
+    --color-loss-border:   #fecaca;
+    --color-loss-text:     #991b1b;
+
+    --color-warning:       #d97706;
+    --color-warning-bg:    #fef3c7;
+    --color-warning-border:#fde68a;
+    --color-warning-text:  #92400e;
+
+    --color-info:          #0891b2;
+    --color-info-bg:       #cffafe;
+    --color-info-border:   #a5f3fc;
+    --color-info-text:     #164e63;
+
+    --color-brand:         #059669;
+    --color-brand-hover:   #047857;
+    --color-brand-active:  #065f46;
+    --color-brand-bg:      #d1fae5;
+    --color-brand-border:  #a7f3d0;
+    --color-brand-text:    #ffffff;
+
+    --chart-grid:          #e2e8f0;
+    --chart-axis:          #64748b;
+    --chart-tooltip-bg:    #ffffff;
+    --chart-tooltip-border:#e2e8f0;
+    --chart-crosshair:     #cbd5e1;
+
+    --shadow-xs:  0 1px 2px rgba(15,23,42,0.08);
+    --shadow-sm:  0 2px 4px rgba(15,23,42,0.1);
+    --shadow-md:  0 4px 12px rgba(15,23,42,0.12);
+    --shadow-lg:  0 8px 24px rgba(15,23,42,0.15);
+    --shadow-xl:  0 16px 48px rgba(15,23,42,0.18);
+    --shadow-focus: 0 0 0 3px var(--color-border-focus);
+    --shadow-glass: 0 8px 32px rgba(15,23,42,0.15);
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --color-bg-primary:     #f8fafc;
+  --color-bg-secondary:   #ffffff;
+  --color-bg-tertiary:    #f1f5f9;
+  --color-bg-hover:       #e2e8f0;
+  --color-bg-active:      #cbd5e1;
+  --color-bg-input:       #ffffff;
+  --color-bg-glass:       rgba(255, 255, 255, 0.8);  /* Glassmorphism surface */
+  --color-border-glass:   rgba(226, 232, 240, 0.6);  /* Glassmorphism border */
+
+  --color-border-primary:   #e2e8f0;
+  --color-border-secondary: #cbd5e1;
+  --color-border-focus:     #00b86b;
+  --color-border-error:     #dc2626;
+
+  --color-text-primary:     #0f172a;
+  --color-text-secondary:   #475569;
+  --color-text-muted:       #94a3b8;
+  --color-text-inverse:     #ffffff;
+
+  --color-profit:        #059669;
+  --color-profit-bg:     #d1fae5;
+  --color-profit-border: #a7f3d0;
+  --color-profit-text:   #065f46;
+
+  --color-loss:          #dc2626;
+  --color-loss-bg:       #fee2e2;
+  --color-loss-border:   #fecaca;
+  --color-loss-text:     #991b1b;
+
+  --color-warning:       #d97706;
+  --color-warning-bg:    #fef3c7;
+  --color-warning-border:#fde68a;
+  --color-warning-text:  #92400e;
+
+  --color-info:          #0891b2;
+  --color-info-bg:       #cffafe;
+  --color-info-border:   #a5f3fc;
+  --color-info-text:     #164e63;
+
+  --color-brand:         #059669;
+  --color-brand-hover:   #047857;
+  --color-brand-active:  #065f46;
+  --color-brand-bg:      #d1fae5;
+  --color-brand-border:  #a7f3d0;
+  --color-brand-text:    #ffffff;
+
+  --chart-grid:          #e2e8f0;
+  --chart-axis:          #64748b;
+  --chart-tooltip-bg:    #ffffff;
+  --chart-tooltip-border:#e2e8f0;
+  --chart-crosshair:     #cbd5e1;
+
+  --shadow-xs:  0 1px 2px rgba(15,23,42,0.08);
+  --shadow-sm:  0 2px 4px rgba(15,23,42,0.1);
+  --shadow-md:  0 4px 12px rgba(15,23,42,0.12);
+  --shadow-lg:  0 8px 24px rgba(15,23,42,0.15);
+  --shadow-xl:  0 16px 48px rgba(15,23,42,0.18);
+  --shadow-focus: 0 0 0 3px var(--color-border-focus);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg-glass:       rgba(17, 21, 25, 0.8);  /* Glassmorphism surface */
+  --color-border-glass:   rgba(37, 45, 56, 0.6);  /* Glassmorphism border */
+  --shadow-glass:         0 8px 32px rgba(0,0,0,0.37);
+  color-scheme: dark;
+}

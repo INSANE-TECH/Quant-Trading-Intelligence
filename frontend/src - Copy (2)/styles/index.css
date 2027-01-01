@@ -1,0 +1,22 @@
+/* ==========================================================================
+   MAIN STYLES ENTRY — Quant Trading Intelligence
+   Imports all design system modules
+   ========================================================================== */
+
+/* Core design tokens (must be first) */
+@import './tokens.css';
+
+/* Global reset, base styles, accessibility */
+@import './global.css';
+
+/* Typography scale */
+@import './typography.css';
+
+/* Surface hierarchy */
+@import './surfaces.css';
+
+/* Component token mappings */
+@import './components.css';
+
+/* Chart themes */
+@import './charts.css';

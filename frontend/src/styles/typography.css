@@ -1,0 +1,196 @@
+/* ==========================================================================
+   TYPOGRAPHY SCALE — Quant Trading Intelligence
+   Space Grotesk for headings, Inter for body, JetBrains Mono for data
+   ========================================================================== */
+
+/* Font imports — loaded via index.html or global CSS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   DISPLAY — Page titles, major sections
+   ========================================================================== */
+.text-display-xl {
+  font: 700 var(--text-4xl)/var(--leading-tight) var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.text-display-lg {
+  font: 600 var(--text-3xl)/var(--leading-tight) var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.text-display-md {
+  font: 600 var(--text-2xl)/var(--leading-snug) var(--font-display);
+  color: var(--color-text-primary);
+}
+
+.text-display-sm {
+  font: 500 var(--text-xl)/var(--leading-snug) var(--font-display);
+  color: var(--color-text-primary);
+}
+
+/* ==========================================================================
+   HEADINGS — Section headers
+   ========================================================================== */
+.text-h1 {
+  font: 600 var(--text-2xl)/var(--leading-snug) var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.text-h2 {
+  font: 600 var(--text-xl)/var(--leading-snug) var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.text-h3 {
+  font: 600 var(--text-lg)/var(--leading-snug) var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.text-h4 {
+  font: 600 var(--text-base)/var(--leading-snug) var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+/* ==========================================================================
+   BODY — Reading text, descriptions
+   ========================================================================== */
+.text-body-lg {
+  font: 400 var(--text-lg)/var(--leading-relaxed) var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.text-body {
+  font: 400 var(--text-base)/var(--leading-normal) var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.text-body-sm {
+  font: 400 var(--text-sm)/var(--leading-normal) var(--font-sans);
+  color: var(--color-text-secondary);
+}
+
+.text-body-xs {
+  font: 400 var(--text-xs)/var(--leading-normal) var(--font-sans);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   MONO — Financial data, codes, prices, quantities
+   tabular-nums ensures numbers align in columns
+   ========================================================================== */
+.text-mono-xl {
+  font: 600 var(--text-2xl)/var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.text-mono-lg {
+  font: 600 var(--text-xl)/var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.text-mono {
+  font: 500 var(--text-base)/var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.text-mono-sm {
+  font: 500 var(--text-sm)/var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.text-mono-xs {
+  font: 500 var(--text-xs)/var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+
+/* Mono with semantic colors */
+.text-mono.profit { color: var(--color-profit); }
+.text-mono.loss { color: var(--color-loss); }
+.text-mono.warning { color: var(--color-warning); }
+.text-mono.info { color: var(--color-info); }
+.text-mono.muted { color: var(--color-text-muted); }
+
+/* ==========================================================================
+   LABELS — UI labels, form labels, table headers
+   Uppercase with slight tracking for hierarchy
+   ========================================================================== */
+.text-label-lg {
+  font: 500 var(--text-sm)/var(--leading-normal) var(--font-sans);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.text-label {
+  font: 500 var(--text-xs)/var(--leading-normal) var(--font-sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.text-label-sm {
+  font: 500 var(--text-xs)/var(--leading-normal) var(--font-sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-inverse { color: var(--color-text-inverse); }
+
+.text-profit { color: var(--color-profit); }
+.text-loss { color: var(--color-loss); }
+.text-warning { color: var(--color-warning); }
+.text-info { color: var(--color-info); }
+.text-brand { color: var(--color-brand); }
+
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+.font-display { font-family: var(--font-display); }
+
+.font-light { font-weight: var(--font-light); }
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+.leading-tight { line-height: var(--leading-tight); }
+.leading-snug { line-height: var(--leading-snug); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+
+/* ==========================================================================
+   TEXT WRAPPING / TRUNCATION
+   ========================================================================== */
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.text-nowrap { white-space: nowrap; }
+.text-wrap { white-space: normal; }
+
+/* ==========================================================================
+   ACCESSIBILITY — Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .text-balance,
+  .text-pretty {
+    text-wrap: normal;
+  }
+}
